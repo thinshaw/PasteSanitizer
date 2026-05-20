@@ -1,0 +1,24 @@
+name: PasteSanitizer
+options:
+  bundleIdPrefix: com.toby
+  deploymentTarget:
+    macOS: "13.0"
+
+targets:
+  PasteSanitizer:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/PasteSanitizer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.toby.PasteSanitizer
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        INFOPLIST_FILE: Sources/PasteSanitizer/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    entitlements:
+      path: Sources/PasteSanitizer/PasteSanitizer.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
